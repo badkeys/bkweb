@@ -66,13 +66,28 @@ def getnoinput():
 
 
 def gethtml(mykey):
-    warningmsgs = ""
-
     checks = [*badkeys.defaultchecks.keys(), "rsabias"]
 
     ret = badkeys.detectandcheck(mykey, checks=checks, keyrecover=True)
 
     myhtml = htmltop()
+
+    if ret["type"] == "hybrid":
+        myhtml += "<p class='center'>This is a hybrid key!</p>"
+        myhtml += "<p class='center'><b>Results for first key</b></p>"
+        myhtml += ret2key(ret["results"][0])
+        myhtml += "<p class='center'><b>Results for second key</b></p>"
+        myhtml += ret2key(ret["results"][1])
+    else:
+        myhtml += ret2key(ret)
+
+    myhtml += htmlbottom()
+    return myhtml
+
+
+def ret2key(ret):
+    myhtml = ""
+    warningmsgs = ""
 
     if ret["type"] == "unknown":
         myhtml += "Unsupported key type"
@@ -186,7 +201,5 @@ def gethtml(mykey):
         myhtml += f"(<a href='https://crt.sh?spkisha256={ret['spkisha256']}'>search on crt.sh</a>)"
         myhtml += f"</span></td><td>{ret['spkisha256']}</td></tr>"
     myhtml += "</table>"
-
-    myhtml += htmlbottom()
 
     return myhtml
