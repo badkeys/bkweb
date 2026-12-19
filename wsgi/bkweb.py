@@ -66,7 +66,7 @@ def getnoinput():
 
 
 def gethtml(mykey):
-    checks = [*badkeys.defaultchecks.keys(), "rsabias"]
+    checks = [*badkeys.defaultchecks.keys(), *badkeys.warningchecks.keys()]
 
     ret = badkeys.detectandcheck(mykey, checks=checks, keyrecover=True)
 
@@ -87,7 +87,7 @@ def gethtml(mykey):
 
 def ret2key(ret):
     myhtml = ""
-    warningmsgs = ""
+    warningmsgs = []
 
     if ret["type"] == "unknown":
         myhtml += "Unsupported key type"
@@ -100,11 +100,15 @@ def ret2key(ret):
         return myhtml
 
     for r, rr in ret["results"].items():
-        if r == "rsabias":
-            if "subtest" in rr and rr["subtest"] == "vanity":
-                warningmsgs += msgs["vanity"]
+        if r in badkeys.warningchecks:
+            if "subtest" in rr and rr["subtest"] in msgs:
+                warningmsgs.append(msgs[rr["subtest"]])
+            elif r in msgs:
+                warningmsgs.append(msgs[r])
+            elif "subtest" in rr:
+                warningmsgs.append(f"{r}/{rr['subtest']} warning")
             else:
-                warningmsgs += msgs["rsabias"]
+                warningmsgs.append(f"{r} warning")
             continue
         myhtml += "<div class='container'>"
         myhtml += "<p class='center'>"
@@ -141,30 +145,15 @@ def ret2key(ret):
 
         myhtml += "</p></div>"
 
-    if ret["type"] == "rsa":
-        if ret["bits"] < 2048:
-            warningmsgs += msgs["below2048"]
-        if (ret["bits"] % 8) != 0:
-            warningmsgs += msgs["not8x"]
-        elif ret["bits"] not in {512, 768, 1024, 2048, 3072, 4096, 8192}:
-            warningmsgs += msgs["unusualsize"]
-        if ret["e"] == 3:
-            warningmsgs += msgs["exponent3"]
-        elif ret["e"] != 65537:
-            warningmsgs += msgs["enot65537"]
-
-    if ret["type"] == "dsa":
-        warningmsgs += msgs["dsa"]
-
-    if warningmsgs != "":
+    if warningmsgs:
         myhtml += "<div class='container'>"
         myhtml += "<p class='center'>"
         myhtml += "<img src='/img/warning.svg' alt='warning' width='50'><br>"
         myhtml += "There are warnings about this key.<br>"
-        myhtml += warningmsgs
+        myhtml += "<br>".join(warningmsgs)
         myhtml += "</p></div>"
 
-    if not ret["results"] and warningmsgs == "" and ret["type"] != "unsupported":
+    if not ret["results"] and not warningmsgs and ret["type"] != "unsupported":
         myhtml += "<p class='center'>"
         myhtml += "<img src='/img/ok.svg' alt='OK' width='50'><br>"
         myhtml += "This key is not affected by any of the vulnerabilities that we can detect!<br>"

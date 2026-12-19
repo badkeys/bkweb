@@ -55,24 +55,30 @@ msgs = {
     ),
     "rsabias": "RSA key with suspicious bias, but we could not identify the cause.<br>",
     "vanity": "This looks like a <a href='/docs/vanity.html'>Vanity RSA Key</a>.<br>",
-    "below2048": (
+    "too_small": (
         "<a href='/docs/keysize.html'>RSA keys smaller than 2048 bits are considered"
         " insecure.</a><br>"
     ),
-    "not8x": (
+    "very_small": (
+        "<a href='/docs/keysize.html'>RSA keys smaller than 768 bits are extremely"
+        " insecure.</a><br>"
+    ),
+    "not_multiple_of_8": (
         "<a href='/docs/keysize.html'>This RSA key has a very unusual key size that is not a"
         " multiple of 8.<br>This can cause compatibility issues.</a><br>"
     ),
-    "unusualsize": "<a href='/docs/keysize.html'>This RSA key has an unusual key size.</a><br>",
-    "exponent3": (
+    "unusual_keysize": "<a href='/docs/keysize.html'>This RSA key has an unusual key size.</a><br>",
+    "exponent_3": (
         "<a href='/docs/exponent.html'>RSA exponent 3 is discouraged, it enables some"
         " attacks.</a><br>"
     ),
-    "enot65537": (
+    "exponent_not_65537": (
         "<a href='/docs/exponent.html'>RSA exponent is not the recommended default value (e ="
         " 65537).</a><br>"
     ),
-    "dsa": "<a href='/docs/dsa.html'>DSA keys are not recommended any more.</a>",
+    "dsadiscouraged": "<a href='/docs/dsa.html'>DSA keys are not recommended any more.</a>",
+    "smallcurve": "<a href='/docs/smallcurve.html'>Elliptic Curve Key with 256 bits or less</a>",
+    "nih": '<a href="/docs/nih.html">Obscure / NIH ("not invented here") Elliptic Curve</a>',
     "noinput": (
         "<h2>Error: No Input</h2>"
         "<p>You need to enter a cryptographic key in a supported format"
