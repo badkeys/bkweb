@@ -178,7 +178,7 @@ def ret2key(ret):
         myhtml += "</p></div>"
 
     if ret["type"] == "rsa":
-        myhtml += "<table><tr><td>key type</td><td>RSA</td></tr>"
+        myhtml += "<table><tr><td>Key type</td><td>RSA</td></tr>"
         myhtml += f"<tr><td>bits</td><td>{ret['bits']}</td></tr>"
         myhtml += f"<tr><td>e</td><td>{fancyhex(ret['e'])}"
         if ret["e"] < 100000:
@@ -186,7 +186,7 @@ def ret2key(ret):
         myhtml += "</td></tr>"
         myhtml += f"<tr><td>N</td><td>{fancyhex(ret['n'])}"
     elif ret["type"] == "ec":
-        myhtml += "<table><tr><td>key type</td><td>Elliptic Curve</td></tr>"
+        myhtml += "<table><tr><td>Key type</td><td>Elliptic Curve</td></tr>"
         if "curve" in ret:
             myhtml += f"<tr><td>Curve</td><td>{ret['curve']}"
         if "pub" in ret:
@@ -194,9 +194,9 @@ def ret2key(ret):
         else:
             myhtml += f"<tr><td>Public key (x)</td><td>{fancyhex(ret['x'])}"
     elif ret["type"] == "dsa":
-        myhtml += "<table><tr><td>key type</td><td>DSA</td></tr>"
+        myhtml += "<table><tr><td>Key type</td><td>DSA</td></tr>"
     else:
-        myhtml += f"<table><tr><td>key type</td><td>{ret['type']}</td></tr>"
+        myhtml += f"<table><tr><td>Key type</td><td>{ret['type']}</td></tr>"
 
     if "spkisha256" in ret:
         myhtml += "<tr><td>SPKI&nbsp;SHA256<br><span class='small'>"
