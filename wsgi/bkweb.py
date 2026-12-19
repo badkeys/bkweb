@@ -187,6 +187,8 @@ def ret2key(ret):
         myhtml += f"<tr><td>N</td><td>{fancyhex(ret['n'])}"
     elif ret["type"] == "ec":
         myhtml += "<table><tr><td>key type</td><td>Elliptic Curve</td></tr>"
+        if "curve" in ret:
+            myhtml += f"<tr><td>Curve</td><td>{ret['curve']}"
         if "pub" in ret:
             myhtml += f"<tr><td>Public key</td><td>{fancyhex(ret['pub'])}"
         else:
